@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""failure-candidates.py — surface failure-ledger candidates from daily notes.
+"""failure-candidates.py: surface failure-ledger candidates from daily notes.
 
 Mechanical recall, not judgment. Two passes:
 
@@ -11,7 +11,7 @@ Mechanical recall, not judgment. Two passes:
    failures.md entry.
 
 Candidate identity (v2, 2026-10-24): a content hash of the line's
-60-char snippet prefix — the same text the legacy `file:line:snippet`
+60-char snippet prefix, the same text the legacy `file:line:snippet`
 keys carried. Line numbers and file names are display-only now, so
 dispositions survive note edits that move lines around. Legacy rows in
 reviewed-candidates.jsonl are migrated transparently at load: their
@@ -21,7 +21,7 @@ Vanished-candidate detection (v2): every scan records undispositioned
 candidates in scan-state.json. A candidate that was pending at the
 previous scan, is absent now, and still has no disposition is reported
 in a VANISHED section instead of silently dropping out of the queue
-(the 2026-10-22 stop-scope/Litmus loss).
+(a 2026-10-22 incident in which a queued candidate was lost this way).
 
 The script NEVER writes to failures.md. It prints a review queue; the
 agent dispositions each candidate (file / reject / defer) and records
@@ -78,8 +78,8 @@ CORROBORATE = re.compile(
 )
 
 # Routine operational noise: never a ledger candidate. The bookkeeping
-# patterns (v2) keep the sweep/triage machinery's own paperwork — run
-# summaries, quoted review keys, disposition tallies — from becoming
+# patterns (v2) keep the sweep/triage machinery's own paperwork (run
+# summaries, quoted review keys, disposition tallies) from becoming
 # tomorrow's candidates.
 NOISE = re.compile(
     r"(RESULT:\s*(WAIT|OK|EXPIRED)|routine no-op|poller|sweeper|"
@@ -342,7 +342,7 @@ def main():
             print(f"> {c['snippet']}\n")
 
     if vanished:
-        print(f"# VANISHED candidates ({len(vanished)}) — pending at the "
+        print(f"# VANISHED candidates ({len(vanished)}): pending at the "
               "previous scan, absent now, no disposition recorded.\n")
         print("These fell out of the notes without being filed, rejected, "
               "or deferred. Disposition each from the snippet below, or "
