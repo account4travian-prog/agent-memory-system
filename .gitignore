@@ -8,3 +8,5 @@ reviewed-candidates.jsonl
 *.log
 venv/
 .venv/
+.focus-close.lock
+focus-outcomes/
