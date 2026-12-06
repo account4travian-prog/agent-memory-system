@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""memory-index.py — verbatim FTS5 index over the memory files.
+"""memory-index.py: verbatim FTS5 index over the memory files.
 
 A retrieval layer that returns SOURCE TEXT, never summaries: files are
 chunked by heading / paragraph (~800 chars), stored verbatim in SQLite,

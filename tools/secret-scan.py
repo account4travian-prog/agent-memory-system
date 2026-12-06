@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""secret-scan.py — scan memory files for credential-shaped strings.
+"""secret-scan.py: scan memory files for credential-shaped strings.
 
 Pre-write / nightly hygiene control: memory files get injected into
 future sessions, so a credential-shaped string that lands in a daily
-note persists. This scanner is mechanical recall, not judgment — it
+note persists. This scanner is mechanical recall, not judgment. It
 prints CANDIDATES (file + line + pattern name) for disposition.
 
 It NEVER prints a matched value: at most the first 4 characters and
@@ -104,7 +104,7 @@ def scan_file(path, out):
                     found += 1
                 elif re.fullmatch(r"[0-9a-fA-F]{48,}", tok) and not HASH_CONTEXT.search(line):
                     # Pure hex caps at 4.0 bits/char so entropy never
-                    # fires; long hex (>=48) is key/hash material —
+                    # fires; long hex (>=48) is key/hash material;
                     # report it as its own, weaker class. A hex string
                     # the line itself labels as a SHA/hash/digest is a
                     # known quantity, not a candidate.

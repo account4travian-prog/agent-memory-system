@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""memory-manifest.py — hash manifest of the core memory files.
+"""memory-manifest.py: hash manifest of the core memory files.
 
 Tamper / drift detection for the memory stack: `write` records SHA256
 of the core files; `verify` recomputes and names whatever changed.
