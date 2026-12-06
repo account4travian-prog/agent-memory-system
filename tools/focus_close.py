@@ -605,6 +605,11 @@ def _close_record(args, journal, opened, status):
 def cmd_close(args):
     if args.verification_independence not in VERIF_INDEP:
         raise Refusal(f"verification_independence {args.verification_independence!r} invalid")
+    if (args.verified and args.status not in ("abandoned", "superseded")
+            and not args.evidence):
+        raise Refusal("verified close requires at least one --evidence item "
+                      "(2026-12-06: two scheduled closes recorded "
+                      "verified=true with empty evidence)")
     journal = Journal(args.outcomes_dir)
     with RegisterLock(args.outcomes_dir, args.owner):
         journal.reload()
@@ -850,7 +855,7 @@ def cmd_reconcile(args):
     unmatched = sorted({
         rec["task_id"] for rec in event_records
         if rec.get("task_id") and rec.get("event") != "canary_result"
-        and rec["task_id"] not in terminal_ids
+        and rec["task_id"] not in opened_ids
     })
     verified_no_evidence = sorted(
         tid for tid, rec in journal.terminal.items()
