@@ -56,7 +56,7 @@ The only creation and deletion path for focus blocks. Each lifecycle transition 
     # paths default to the live register/journal/notes; overrides exist for fixture sandboxes
     # exit 0 ok · 2 = a rule refusal (no commit written)
 
-Design points: a close on a riskier task requires the done-condition's hash, recomputed from the retained contract copy, so "done" cannot be quietly renegotiated at close time. Register access is serialized by a lock file with a TTL; a stale lock's takeover is itself journaled. Set `MEMORY_STACK_TZ` to your timezone (default UTC).
+Design points: a close on a riskier task requires the done-condition's hash, recomputed from the retained contract copy, so "done" cannot be quietly renegotiated at close time. A verified close refuses without at least one evidence item (added 2026-12-06, after two scheduled closes recorded verified with the evidence list left empty). Reconcile flags orphan events (events naming a task the journal never opened); ordinary updates on live blocks are not discrepancies. Register access is serialized by a lock file with a TTL; a stale lock's takeover is itself journaled. Set `MEMORY_STACK_TZ` to your timezone (default UTC).
 
 ## memory-commit.sh: stack commit script with a wipe tripwire (added 2026-12)
 
@@ -65,6 +65,15 @@ Commits pending changes in the local git repository that versions the stack (see
     memory-commit.sh [message note]
     # exit 0 quietly when the covered tree is clean · 1 on a tripwire abort
     # set MEMORY_STACK_MARKER to a string from your own load-bearing block to enable that check
+
+## guard.py: alignment divergence guard (added 2026-12)
+
+Watches the stack's standing files for divergence from their committed state in the local git backbone, and restores only on wipe signatures. Committed changes are deliberate by definition and are never reverted; uncommitted divergence is reported, not restored, except: a covered file deleted, truncated to zero or shrunk under a tenth of its committed size, the known derived-state zeroing shape in a structured state file, or a load-bearing block missing with no other diff. Restores are verified byte for byte against the committed blob; where the runtime denies the script write access, the guard reports the exact committed-content pointer for an agent-mediated restore. An earlier golden-copy design is retired inside the same script (`guard.py baseline` prints the migration note and writes nothing). The design and its history are in `docs/ALIGNMENT.md`.
+
+    guard.py            # one pass; logs to guard.log beside the script
+    # set GUARD_MARKER / GUARD_BLOCK_HEADER to your own load-bearing block markers
+    # to enable signature (d); unset, that signature is inert
+    # exit 0 always; problem lines start with RESTORED, FAILED, or ALERT
 
 ## Retired: claim-verify.py
 
@@ -80,5 +89,6 @@ Run at build (2026-10-20) for the original three:
 
 Run for the December additions, against fixture sandboxes:
 
-- focus_close: open, update, close (verified), reconcile, and validate ran clean on a throwaway register; the block was projected in at open, removed at close, and the outcome line landed in the fixture daily note carrying its commit id.
+- focus_close: open, update, close (verified), reconcile, and validate ran clean on a throwaway register; the block was projected in at open, removed at close, and the outcome line landed in the fixture daily note carrying its commit id. A verified close with no evidence item is **refused**; the same close with evidence lands.
 - memory-commit: a fixture repository committed its baseline, then a guarded file shrunk to a stub was **refused** (exit 1, nothing committed), with the refusal naming the file and both sizes.
+- guard: a fixture repository committed its baseline and read clean; the operating-manual copy truncated to one byte was **restored** from the committed state and verified byte-identical (2,000 bytes).

@@ -91,7 +91,7 @@ The stack is under local git. A repository rooted at the home directory tracks e
 - **Commit after stack edits.** Any agent that edits a tracked stack file runs the commit script (`tools/memory-commit.sh`) afterward. The nightly consolidation runs the same script as a catch-all, so no stack edit rides uncommitted past one night. A commit is the deliberate-edit record: author, timestamp, message.
 - **Local only, no remote, ever.** The repository has no remote and must never gain one; nothing is pushed or fetched. Locality is the control.
 - **Wipe tripwire.** The commit script refuses to commit a wipe signature on the guarded subset (the injected files, the invariants, the authorizations record): a guarded file deleted, shrunk by more than half, or missing its load-bearing block aborts the commit, unless the note carries an explicit approval tag, which is then recorded in the commit message. An override is never silent.
-- **Divergence guard.** A nightly guard treats committed changes as deliberate by definition and never reverts them. Uncommitted divergence is reported, except on the wipe signatures, which are restored from the committed state with byte verification. The failure this guards against was real: a background pass once rewrote standing material it should only have read.
+- **Divergence guard.** A daily guard treats committed changes as deliberate by definition and never reverts them. Uncommitted divergence is reported, except on the wipe signatures, which are restored from the committed state with byte verification. The failure this guards against was real: a background pass once rewrote standing material it should only have read. Full treatment: `docs/ALIGNMENT.md`.
 
 ## Governing inputs vs reported inputs
 
@@ -141,6 +141,10 @@ Before a fallible multi-step operation, especially one with outward effects (pos
 
 - **Rules and claims registers archived:** two overlapping registers were removed from their read paths after their consolidated content was landed elsewhere (the claim registry's surviving entries into `vouchers.md`, verified character for character by an independent checker before the removal). Byte-identical archive copies are kept and indexed; nothing was deleted.
 - **Now refresh has an owner:** the agent in session owns refreshing the Now block, from verified sources only, with per-line source pointers receipted in the daily note. The nightly pass flags staleness but does not refresh; flagging without an owner is the failure this closed (a stamp once sat stale for 15 days because no owner existed).
+
+### 2026-12-01 (self-improvement program)
+
+- **Improvement work organized as a gated program:** an evaluator namespace with versioned, digest-pinned policy releases (externally timestamped before first use), hash-chained outcome and event journals, paired shadow trials registered in writing before any replacement mechanism may displace an incumbent, and planted checks issued under a keeper protocol. Phases end at dated, checker-audited exit reports; the next phase begins only on the owner's adoption. Full treatment: `docs/SELF-IMPROVEMENT.md`.
 
 ### 2026-12-05 (stack reconciliation)
 

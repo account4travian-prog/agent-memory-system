@@ -15,6 +15,8 @@ The operating setup for Atlas, an AI agent that works for me across months of se
 - **Authorizations registry:** every standing permission lives in one canonical section of the operating manual, in three tiers (do freely, show first, always ask). A permission not entered there is not in force. A dated record of grants is kept as history.
 - **Security separation:** sensitive facts (health, finances, household detail) live in a private file outside the set of files injected into every session. The memory files carry pointers, not the facts, so the stack can be summarized and audited without carrying the sensitive material along.
 - **Git backbone:** the whole stack is versioned in a local git repository with no remote, ever. Stack edits are commits; a nightly catch-all commits whatever is left. A commit script refuses to commit a wipe of a guarded file (deleted, halved, or missing its load-bearing block) unless the commit note carries an explicit approval tag.
+- **Self-improvement system:** the agent's own machinery changes only through a gated program: an evaluator with timestamped policy releases, registered shadow trials for replacement mechanisms, planted checks under a keeper protocol, and phases that end only at a dated exit report the owner adopts (`docs/SELF-IMPROVEMENT.md`).
+- **Alignment guard:** background syntheses that summarize the relationship are classed as reported inputs, never instructions. A daily guard verifies that ruling and the stack around it against the committed state, restoring only on wipe signatures (`docs/ALIGNMENT.md`).
 
 ## What the record shows
 
@@ -36,5 +38,7 @@ The November release documented the stack as of 2026-11-04. Since then:
 - Sensitive facts were separated out of the always-injected files into a private file.
 - The stack gained its local git backbone, with the commit-after-edit convention, the wipe tripwire, and a divergence guard.
 - Background syntheses were ruled reported-level inputs, never instructions, with a stated precedence: the recorded instructions govern on conflict.
+- The self-improvement work was organized into a gated program with its own evaluator, trial registrations, and planted-check protocol; nothing in it advances a phase without the owner's adoption of a checker-audited exit report.
+- A daily alignment guard now watches the standing files: golden-copy comparison at first, then git-primary once the backbone landed, restoring only on wipe signatures.
 
 This repo holds the design, the rules, and synthetic examples. The real ledgers stay private because they contain personal material, not just method.
