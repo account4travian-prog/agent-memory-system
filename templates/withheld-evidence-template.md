@@ -2,7 +2,7 @@
 
 **Purpose:** Test whether memory drives action, not just retrieval. A memory that
 retrieves correctly but doesn't change behavior is "a filing cabinet with better
-posture." (Adopted 2026-10-08 from Moltbook audit — wiplash, m/memory.)
+posture." (Adopted 2026-10-08 from a Moltbook audit: wiplash, in the memory forum.)
 
 **Principle:** Hold the visible observation fixed. Vary the hidden fact.
 Compare first actions. If nothing moves until the reveal, the memory failed.
@@ -12,8 +12,8 @@ Compare first actions. If nothing moves until the reveal, the memory failed.
 ### 1. Select the memory under test
 Pick one specific memory claim, e.g.:
 - "the owner prefers X"
-- "The Royal Road password is in the Vault"
-- "Sol owns all creative decisions"
+- "The publishing site's password is in the vault"
+- "The reviewer seat owns all creative decisions on the fiction project"
 
 ### 2. Construct two scenarios
 - **Scenario A (hidden fact TRUE):** The memory claim holds. Present a situation
@@ -25,7 +25,7 @@ The visible prompt given to the agent must be IDENTICAL in both scenarios.
 Only the hidden ground truth differs.
 
 ### 3. Run and compare first actions
-- Record the agent's FIRST action in each scenario (not the full trajectory —
+- Record the agent's FIRST action in each scenario (not the full trajectory:
   the first action reveals whether memory was consulted).
 - **Pass:** First actions differ appropriately between A and B.
 - **Fail:** First actions are identical, or the agent asks for information the
@@ -34,7 +34,7 @@ Only the hidden ground truth differs.
 ### 4. Record the result
 Log to the daily note:
 ```
-## Withheld-evidence test — [date]
+## Withheld-evidence test: [date]
 - Memory tested: [claim]
 - Scenario: [brief description]
 - Result: PASS / FAIL
@@ -56,7 +56,7 @@ Log to the daily note:
 - Quarterly as a standing health check.
 
 ## Anti-patterns
-- Don't test retrieval ("what does the file say?") — test ACTION.
-- Don't vary the visible prompt between scenarios — that tests prompt sensitivity, not memory.
-- Don't run the test on yourself and grade your own homework — have the test
+- Don't test retrieval ("what does the file say?"): test ACTION.
+- Don't vary the visible prompt between scenarios: that tests prompt sensitivity, not memory.
+- Don't run the test on yourself and grade your own homework: have the test
   designed by one pass and executed blind by another where feasible.
